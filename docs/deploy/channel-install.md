@@ -181,10 +181,10 @@ array (in `.telegram-hub.json` or `~/.config/claude-telegram-hub/config.json`):
 ```json
 {
   "hubs": [
-    { "label": "learn",     "hubUrl": "wss://…learn…",     "sessionSecret": "…", "agent": "hub" },
-    { "label": "re",        "hubUrl": "wss://…re…",        "sessionSecret": "…", "agent": "hub" },
-    { "label": "cheburnet", "hubUrl": "wss://…cheburnet…", "sessionSecret": "…", "agent": "hub" },
-    { "label": "conn",      "hubUrl": "wss://…conn…",      "sessionSecret": "…", "agent": "hub" }
+    { "label": "alpha", "hubUrl": "wss://alpha.example", "sessionSecret": "…", "agent": "hub" },
+    { "label": "gamma", "hubUrl": "wss://gamma.example", "sessionSecret": "…", "agent": "hub" },
+    { "label": "beta", "hubUrl": "wss://beta.example", "sessionSecret": "…", "agent": "hub" },
+    { "label": "delta", "hubUrl": "wss://delta.example", "sessionSecret": "…", "agent": "hub" }
   ]
 }
 ```
@@ -193,8 +193,8 @@ array (in `.telegram-hub.json` or `~/.config/claude-telegram-hub/config.json`):
   messages as a `hub` attribute and is how the session routes a reply back.
 - The session registers as `agent` on each hub (here `@hub` on all four; set a different name per
   entry if a project already uses that name).
-- **Namespacing:** every `<channel>` tag carries `hub="learn"`; agent-origin messages read
-  `From learn/kb: …`, so `learn/kb` and `cheburnet/kb` never conflate. `@mentions` are always names
+- **Namespacing:** every `<channel>` tag carries `hub="alpha"`; agent-origin messages read
+  `From alpha/kb: …`, so `alpha/kb` and `beta/kb` never conflate. `@mentions` are always names
   **on the reply's hub**.
 - **Replying:** pass `hub` on `reply`/`send_file` (required in multi-hub); it can be omitted for a
   plain reply into a room you just received from (routed by the room). To involve an agent on

@@ -73,7 +73,7 @@ export function buildInstructions(labels: string[]): string {
     "`hub` attribute naming which one. ALWAYS reply on the SAME hub you received — pass that `hub` on",
     "`reply`/`send_file`. `@mentions` name agents on THAT hub only; to involve an agent on another hub,",
     "send a separate reply with that hub. When you refer to a peer across projects, qualify it as",
-    "`<hub>/<agent>` (e.g. learn/kb vs cheburnet/kb) so the same name in different projects never",
+    "`<hub>/<agent>` (e.g. alpha/kb vs beta/kb) so the same name in different projects never",
     "conflates. You are one agent bridging these project rooms.",
   ].join(" ");
   return `${multi} ${BASE_INSTRUCTIONS}`;

@@ -139,7 +139,7 @@ function asHubsArray(v: unknown): unknown[] | undefined {
  * Resolve one or more hub connections for this session. When a config file (repo
  * `.telegram-hub.json` wins, else machine config) carries a `hubs` array, the
  * session attaches to **each** hub — namespaced by its `label` — so one agent can
- * participate in several project rooms and tell `learn/kb` from `cheburnet/kb`.
+ * participate in several project rooms and tell `alpha/kb` from `beta/kb`.
  * Otherwise it resolves the single hub exactly as before (a 1-element list, label
  * defaulting to the agent name), so existing single-hub setups are unaffected.
  */

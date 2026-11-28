@@ -88,14 +88,14 @@ describe("loadChannelConfigs (multi-hub, #90)", () => {
     writeRepoFile({
       logLevel: "warn",
       hubs: [
-        { label: "learn", hubUrl: "ws://learn:8787", sessionSecret: "s1", agent: "hub" },
-        { label: "cheburnet", hubUrl: "ws://cheb:8787", sessionSecret: "s2", agent: "hub" },
+        { label: "alpha", hubUrl: "ws://alpha:8787", sessionSecret: "s1", agent: "hub" },
+        { label: "beta", hubUrl: "ws://beta:8787", sessionSecret: "s2", agent: "hub" },
       ],
     });
     const hubs = loadChannelConfigs({ env: { HOME: dir }, cwd: dir });
-    expect(hubs.map((h) => h.label)).toEqual(["learn", "cheburnet"]);
-    expect(hubs[0]).toMatchObject({ hubUrl: "ws://learn:8787", sessionSecret: "s1", agent: "hub" });
-    expect(hubs[1].hubUrl).toBe("ws://cheb:8787");
+    expect(hubs.map((h) => h.label)).toEqual(["alpha", "beta"]);
+    expect(hubs[0]).toMatchObject({ hubUrl: "ws://alpha:8787", sessionSecret: "s1", agent: "hub" });
+    expect(hubs[1].hubUrl).toBe("ws://beta:8787");
     expect(hubs[0].logLevel).toBe("warn"); // shared top-level field applied to each
     expect(hubs[0].reconnectInitialMs).toBe(500); // defaults still apply
   });
@@ -150,12 +150,12 @@ describe("connect headers (#123)", () => {
   it("takes headers per hub entry in a multi-hub config", () => {
     writeRepoFile({
       hubs: [
-        { label: "learn", hubUrl: "wss://l.example", sessionSecret: "s", agent: "a", headers: { "CF-Access-Client-Id": "l" } },
+        { label: "alpha", hubUrl: "wss://alpha.example", sessionSecret: "s", agent: "a", headers: { "CF-Access-Client-Id": "l" } },
         { label: "local", hubUrl: "ws://127.0.0.1:8787", sessionSecret: "s", agent: "a" },
       ],
     });
-    const [learn, local] = loadChannelConfigs({ env: { HOME: dir }, cwd: dir });
-    expect(learn.headers).toEqual({ "CF-Access-Client-Id": "l" });
+    const [first, local] = loadChannelConfigs({ env: { HOME: dir }, cwd: dir });
+    expect(first.headers).toEqual({ "CF-Access-Client-Id": "l" });
     expect(local.headers).toBeUndefined();
   });
 });

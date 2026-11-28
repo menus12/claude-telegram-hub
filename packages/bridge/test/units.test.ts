@@ -24,8 +24,8 @@ describe("cloud instructions", () => {
 
 describe("cloudAgentName", () => {
   it("prefixes and slugs the requested name", () => {
-    expect(cloudAgentName("cloud-", "Cheburnet_Router")).toBe("cloud-cheburnet-router");
-    expect(cloudAgentName("cloud-", "nsalab-tmn/cheburnet-testbed")).toBe("cloud-nsalab-tmn-cheburnet-testbed");
+    expect(cloudAgentName("cloud-", "Acme_Router")).toBe("cloud-acme-router");
+    expect(cloudAgentName("cloud-", "example-org/acme-app")).toBe("cloud-example-org-acme-app");
   });
 
   it("doesn't double a prefix the agent typed, and never yields a bare prefix", () => {
