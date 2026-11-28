@@ -125,19 +125,12 @@ The same steps apply to the first hub and to any other. The checklist names capa
      PY
      ```
 
-### Deployments
-
-| Project | Hostname | Notes |
-|---|---|---|
-| cheburnet | `hub-bridge-cheburnet.nsalab.org` | Pilot. CF edge prefixes routed via hel (cheburnet-router#605). Tunnel provisioned by cheburnet-infra (#682). |
-| second project | `hub-bridge-<project>.nsalab.org` (later) | Its box sits behind 50lo1. Before it starts, 50lo1 needs the same CF-edge routing (`xray_extra_tunnel_cidrs`, as in router#605): a router task. Its infra agent gets only the tunnel token from cheburnet-infra. |
-
 ## Token rotation and revocation
 
 The tokens file is read at start, so restart the bridge after editing it: `docker compose … restart bridge` (same `-f`/`--env-file` flags as step 3).
 
 **Rotate one environment** with no downtime:
-1. Mint a new token (step 1 above) and add its line under a new label, e.g. `testbed-2`. Restart the bridge; both tokens now work.
+1. Mint a new token (step 1 above) and add its line under a new label, e.g. `dev-2`. Restart the bridge; both tokens now work.
 2. Change the environment's network secret value to the new token. New sessions use it; running sessions keep the old one until they end.
 3. Remove the old line, restart the bridge, and delete the old token file.
 

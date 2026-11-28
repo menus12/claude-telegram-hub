@@ -506,8 +506,8 @@ export function resolveChannelConfig(
 /**
  * One hub in a multi-hub channel config. `label` is the short, unique namespace
  * (e.g. a project name) the channel stamps on that hub's messages and routes
- * replies by, so a session in several rooms can tell `learn/kb` from
- * `cheburnet/kb`. `hubUrl`/`sessionSecret`/`agent` are that hub's connection.
+ * replies by, so a session in several rooms can tell `alpha/kb` from
+ * `beta/kb`. `hubUrl`/`sessionSecret`/`agent` are that hub's connection.
  */
 export const hubEntrySchema = z.object({
   label: z.string().min(1),

@@ -192,9 +192,9 @@ describe("buildInboundNotification", () => {
         replyTo: { author: "kb", text: "boom" },
       },
     };
-    const note = buildInboundNotification(frame, { hub: "learn" });
-    expect(note.params.meta.hub).toBe("learn");
-    expect(note.params.content).toContain("↩ In reply to learn/kb:");
+    const note = buildInboundNotification(frame, { hub: "alpha" });
+    expect(note.params.meta.hub).toBe("alpha");
+    expect(note.params.content).toContain("↩ In reply to alpha/kb:");
   });
 });
 
@@ -430,7 +430,7 @@ describe("MCP wiring (in-memory)", () => {
 
 describe("buildInstructions", () => {
   it("injects the signaling-bus doctrine into every session (single- and multi-hub)", () => {
-    for (const labels of [["hub"], ["learn", "cheburnet"]]) {
+    for (const labels of [["hub"], ["alpha", "beta"]]) {
       const text = buildInstructions(labels);
       expect(text).toContain("SIGNALING BUS"); // hub is for signals, not the work
       expect(text).toMatch(/file a GitHub issue/i); // cross-repo work → issue there
@@ -442,8 +442,8 @@ describe("buildInstructions", () => {
 describe("multi-hub wiring (#90)", () => {
   function twoHubs(): LabeledChannelConfig[] {
     return [
-      { ...cfg(), label: "learn", hubUrl: "ws://learn:8787", agent: "hub" },
-      { ...cfg(), label: "cheburnet", hubUrl: "ws://cheb:8787", agent: "hub" },
+      { ...cfg(), label: "alpha", hubUrl: "ws://alpha:8787", agent: "hub" },
+      { ...cfg(), label: "beta", hubUrl: "ws://beta:8787", agent: "hub" },
     ];
   }
   const agentFrame = (fromId: string, text: string, room: string): InboundFrame => ({
@@ -478,26 +478,26 @@ describe("multi-hub wiring (#90)", () => {
     const reply = tools.tools.find((t) => t.name === "reply")!;
     expect(Object.keys(reply.inputSchema.properties as Record<string, unknown>)).toContain("hub");
 
-    // an inbound on learn injects with hub="learn" and a qualified sender
+    // an inbound on alpha injects with hub="alpha" and a qualified sender
     const noteSpy = vi.spyOn(channel.mcp, "notification").mockResolvedValue(undefined);
-    eventsByLabel.get("learn")!.onInbound(agentFrame("kb", "ping", "-100"));
+    eventsByLabel.get("alpha")!.onInbound(agentFrame("kb", "ping", "-100"));
     expect(noteSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         params: expect.objectContaining({
-          content: "From learn/kb: ping",
-          meta: expect.objectContaining({ hub: "learn" }),
+          content: "From alpha/kb: ping",
+          meta: expect.objectContaining({ hub: "alpha" }),
         }),
       }),
     );
 
     // explicit hub routes there
-    await client.callTool({ name: "reply", arguments: { hub: "cheburnet", room: "-200", text: "hi" } });
-    expect(sent.get("cheburnet")).toHaveLength(1);
-    expect(sent.get("learn")).toHaveLength(0);
+    await client.callTool({ name: "reply", arguments: { hub: "beta", room: "-200", text: "hi" } });
+    expect(sent.get("beta")).toHaveLength(1);
+    expect(sent.get("alpha")).toHaveLength(0);
 
-    // no hub, but the room was last seen on learn → inferred
+    // no hub, but the room was last seen on alpha → inferred
     await client.callTool({ name: "reply", arguments: { room: "-100", text: "ack" } });
-    expect(sent.get("learn")).toHaveLength(1);
+    expect(sent.get("alpha")).toHaveLength(1);
 
     // unknown hub → error text, nothing routed
     const res = await client.callTool({ name: "reply", arguments: { hub: "nope", room: "-1", text: "x" } });

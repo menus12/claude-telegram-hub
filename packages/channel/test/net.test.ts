@@ -22,9 +22,9 @@ describe("proxyFor (#125)", () => {
 
 describe("noProxyMatches (#125)", () => {
   it("matches curl-style entries", () => {
-    expect(noProxyMatches(u("wss://a.nsalab.org"), "nsalab.org")).toBe(true);
-    expect(noProxyMatches(u("wss://a.nsalab.org"), "*.nsalab.org")).toBe(true);
-    expect(noProxyMatches(u("wss://nsalab.org.evil"), "nsalab.org")).toBe(false);
+    expect(noProxyMatches(u("wss://a.example.com"), "example.com")).toBe(true);
+    expect(noProxyMatches(u("wss://a.example.com"), "*.example.com")).toBe(true);
+    expect(noProxyMatches(u("wss://example.com.evil"), "example.com")).toBe(false);
     expect(noProxyMatches(u("wss://a.b"), "*")).toBe(true);
     expect(noProxyMatches(u("wss://a.b"), "a.b:8443")).toBe(false);
     expect(noProxyMatches(u("wss://a.b"), "a.b:443")).toBe(true);

@@ -131,12 +131,12 @@ describe("cloud agent lifecycle", () => {
   it("join registers a cloud-* agent on the hub and notices the room", async () => {
     const { adapter, base } = await setup();
     const client = await connect(base);
-    const r = await call(client, "join", { name: "cheburnet_router", task: "fix #42 routing" });
-    expect(r.json).toMatchObject({ agent: "cloud-cheburnet-router", rebound: false, wait_max_s: 840 });
+    const r = await call(client, "join", { name: "acme_router", task: "fix #42 routing" });
+    expect(r.json).toMatchObject({ agent: "cloud-acme-router", rebound: false, wait_max_s: 840 });
     expect(typeof r.json.handle).toBe("string");
-    expect(hub?.connectedAgents()).toContain("cloud-cheburnet-router");
+    expect(hub?.connectedAgents()).toContain("cloud-acme-router");
     const notice = await adapter.waitForSent((s) => s.out.text.includes("joined"));
-    expect(notice.out).toMatchObject({ agent: "cloud-cheburnet-router" });
+    expect(notice.out).toMatchObject({ agent: "cloud-acme-router" });
     expect(notice.out.text).toContain("fix #42 routing");
   });
 
